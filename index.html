@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Okumayı Öğreniyorum</title>
+<meta name="description" content="Lise öğrencileri için hareketli sunum: kâinat kitabındaki varlıkların okunması.">
+<link rel="icon" href="varliklar/img/simge.svg" type="image/svg+xml">
+<link rel="preload" href="varliklar/img/samanyolu.webp" as="image">
+<link rel="stylesheet" href="varliklar/css/deste.css?s=10">
+</head>
+<body>
+<main id="deste" class="deste">
+
+  <!-- 1 · Samanyolu — görsel: varliklar/js/samanyolu.js -->
+  <section class="slayt" id="samanyolu">
+    <div class="kart">
+      <div class="baslik">
+        <h1>Samanyolu’nun içinde Güneş sistemimiz nerede?</h1>
+        <button class="yildiz" type="button" aria-expanded="false" aria-controls="isim-samanyolu" aria-label="Bismillah yazısını göster ya da gizle"></button>
+      </div>
+      <div class="sahne">
+        <canvas id="c-samanyolu" role="img" aria-label="Hareketli görsel: çubuklu sarmal Samanyolu galaksisi yavaşça döner. Kollarından birinde Güneş sistemimizin yeri atan bir daireyle işaretlidir; daireye tıklanınca açılan büyüteçte Güneş ve çevresinde dolanan sekiz gezegen görünür."></canvas>
+        <button class="mercek" id="b-samanyolu" type="button" aria-pressed="false" aria-label="Güneş sistemine yaklaş" hidden></button>
+        <button class="mercek yer" id="b-samanyolu-yer" type="button" aria-expanded="false" aria-label="Güneş sistemini göster"></button>
+        <aside class="isim" id="isim-samanyolu">
+          <div class="isim-yazi">
+            <b>Bismillah</b>
+            <p>Kâinatta her şeyin birbirine omuz vermesi, destek olması, kenetlenmesi ve cevap vermesi..<br>Her şey Allah namına işler. Bismillah, bu ulvî mührün adıdır.</p>
+          </div>
+          <div class="isim-ar" lang="ar" dir="rtl"><span>بِسْمِ ٱللَّهِ</span></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Güneş ve gezegenlerin boyutları — görsel: varliklar/js/gezegenler.js -->
+  <section class="slayt" id="gezegenler">
+    <div class="kart">
+      <div class="baslik">
+        <h1>Güneş ve gezegenler gerçekte ne kadar büyük?</h1>
+        <button class="yildiz" type="button" aria-expanded="false" aria-controls="isim-gezegenler" aria-label="İsmi ve âyeti göster ya da gizle"></button>
+      </div>
+      <div class="sahne">
+        <canvas id="c-gezegenler" role="img" aria-label="Hareketli görsel: Güneş ile Merkür, Venüs, Dünya, Mars, Jüpiter, Satürn, Uranüs ve Neptün gerçek boyut oranlarıyla yan yana, kendi eksenleri etrafında döner. Güneş’in çapı Dünya’nın çapının 109 katıdır."></canvas>
+        <button class="mercek tam" id="b-gezegenler" type="button" aria-label="Büyük gezegenlere yaklaş"></button>
+        <aside class="isim" id="isim-gezegenler">
+          <div class="isim-yazi">
+            <b>el-Azîz · el-Alîm</b>
+            <p>Güneş de kendi yörüngesinde akıp gitmektedir.<br>Bu, Azîz ve Alîm olan Allah’ın takdiridir. <i>(Yâsîn, 38)</i></p>
+          </div>
+          <div class="isim-ar tek" lang="ar" dir="rtl"><span>وَٱلشَّمْسُ تَجْرِى لِمُسْتَقَرٍّ لَّهَاۚ</span> <span>ذَٰلِكَ تَقْدِيرُ ٱلْعَزِيزِ ٱلْعَلِيمِ</span></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Dünyada manyetik alan nasıl oluşur? — görsel: varliklar/js/manyetik-alan.js (mr-ders'ten) -->
+  <section class="slayt" id="manyetik-alan">
+    <div class="kart">
+      <div class="baslik">
+        <h1>Dünyada manyetik alan nasıl oluşur?</h1>
+        <button class="yildiz" type="button" aria-expanded="false" aria-controls="isim-manyetik-alan" aria-label="Cümleyi göster ya da gizle"></button>
+      </div>
+      <div class="sahne">
+        <canvas id="mana-geo" role="img" aria-label="Hareketli görsel: Dünya kendi ekseni etrafında döner; sıvı dış çekirdekte iç çekirdeğin yanında ısınan demir yükselir, dışta soğuyup çöker; bu döngüler Dünya ile birlikte döner ve hafifçe burulur; manyetik alan çizgileri Dünya'yı sarar."></canvas>
+        <aside class="isim" id="isim-manyetik-alan">
+          <div class="isim-yazi">
+            <b>el-Kayyûm</b>
+            <p>Isınan demir yükselir, soğuyan iner, Dünya döner..<br>Milyarlarca yıldır süren bu kusursuz düzen, bir Düzenleyici’ye işaret eder.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Manyetik alan Güneş rüzgârını nasıl saptırır? — görsel: varliklar/js/gunes-ruzgari.js (mr-ders'ten) -->
+  <section class="slayt" id="gunes-ruzgari">
+    <div class="kart">
+      <div class="baslik">
+        <h1>Manyetik alan Güneş rüzgârını nasıl saptırır?</h1>
+        <button class="yildiz" type="button" aria-expanded="false" aria-controls="isim-gunes-ruzgari" aria-label="Âyeti göster ya da gizle"></button>
+      </div>
+      <div class="sahne">
+        <canvas id="mana-wind" role="img" aria-label="Hareketli görsel: Güneş'ten gelen yüklü parçacıklar Dünya'nın manyetik alanının önünde yavaşlar ve yanlardan dolaşır; alan gündüz tarafında sıkışır, gece tarafında uzun bir kuyruğa çekilir; kutuplardan sızan az sayıda parçacık kutup ışıklarını yakar."></canvas>
+        <aside class="isim" id="isim-gunes-ruzgari">
+          <div class="isim-yazi">
+            <p>Gökyüzünü de korunmuş bir tavan yaptık. <i>(Enbiyâ, 32)</i></p>
+          </div>
+          <div class="isim-ar" lang="ar" dir="rtl">وَجَعَلْنَا ٱلسَّمَآءَ سَقْفًا مَّحْفُوظًا</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Manyetik alan protonları döndürür (presesyon) — görsel: varliklar/js/proton.js (mr-ders'ten) -->
+  <section class="slayt" id="proton">
+    <div class="kart">
+      <div class="baslik">
+        <h1>Manyetik alan protonları döndürür (presesyon)</h1>
+        <button class="yildiz" type="button" aria-expanded="false" aria-controls="isim-proton" aria-label="Âyeti göster ya da gizle"></button>
+      </div>
+      <div class="sahne">
+        <canvas id="mana-proton" role="img" aria-label="Hareketli görsel: denizdeki ve insan bedenindeki bütün protonlar Dünya'nın manyetik alanı etrafında aynı hızla yalpalar; yanda tek bir protonun yakın planı, ω = γB Dünya denklemi ve saniyede yaklaşık 2100 tur. Denizde 1 milimetre küplük bir su küpü işaretli: içinde 6.7 × 10 üzeri 19 proton vardır."></canvas>
+        <aside class="isim" id="isim-proton">
+          <div class="isim-yazi">
+            <p>Göklerdeki ve yerdeki her şey Allah’ı tespih eder. <i>(Saf, 1)</i></p>
+          </div>
+          <div class="isim-ar" lang="ar" dir="rtl">سَبَّحَ لِلَّهِ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Hücre — görsel: varliklar/js/hucre.js -->
+  <section class="slayt" id="hucre">
+    <div class="kart">
+      <div class="baslik">
+        <h1>Hücrenin içinde neler oluyor?</h1>
+        <button class="yildiz" type="button" aria-expanded="false" aria-controls="isim-hucre" aria-label="İsmi ve âyeti göster ya da gizle"></button>
+      </div>
+      <div class="sahne">
+        <canvas id="c-hucre" role="img" aria-label="Hareketli görsel: bir hücrenin içi. Çekirdekten çıkan mRNA’yı ribozomlar okuyup protein üretir; kesecikler proteinleri endoplazmik retikulumdan Golgi’ye, oradan hücre zarına taşır; mitokondriler besinlerden enerji üretir; lizozomlar atıkları parçalar. Yakın görünümlerde ribozom, yük taşıyan kinezin ve dönen ATP sentaz görünür."></canvas>
+        <button class="mercek tam" id="b-hucre" type="button" aria-label="Ribozoma yaklaş"></button>
+        <aside class="isim" id="isim-hucre">
+          <div class="isim-yazi">
+            <b>el-Hakîm</b>
+            <p>Hücreden kâinata kadar her şeyi hikmetle düzenleyen.</p>
+            <p>Kesin olarak inananlara, yeryüzünde ve kendi içinizde Allah'ın varlığına nice deliller vardır; görmez misiniz? <i>(Zâriyât, 20-21)</i></p>
+          </div>
+          <div class="isim-ar" lang="ar" dir="rtl"><span>وَفِىٓ أَنفُسِكُمْۚ</span> <span>أَفَلَا تُبْصِرُونَ</span></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <nav class="cubuk" aria-label="Sayfalar">
+    <button class="dugme geri" type="button" aria-label="Önceki sayfa">← Önceki</button>
+    <span class="sayac" aria-live="polite">1 / 1</span>
+    <button class="dugme ileri" type="button" aria-label="Sonraki sayfa">Sonraki →</button>
+    <button class="ses sessiz" type="button" aria-pressed="false" aria-label="Müziği aç"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="govde" d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5z"/><path class="dalga" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="carpi" d="m15.6 9.6 4.8 4.8m0-4.8-4.8 4.8"/></svg></button>
+  </nav>
+</main>
+
+<script src="varliklar/js/deste.js?s=5"></script>
+<script src="varliklar/js/samanyolu.js?s=5"></script>
+<script src="varliklar/js/gezegenler.js?s=5"></script>
+<script src="varliklar/js/manyetik-alan.js?s=1"></script>
+<script src="varliklar/js/gunes-ruzgari.js?s=1"></script>
+<script src="varliklar/js/proton.js?s=1"></script>
+<script src="varliklar/js/hucre.js?s=1"></script>
+<script src="varliklar/js/muzik.js?s=7"></script>
+</body>
+</html>

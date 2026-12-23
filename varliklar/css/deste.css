@@ -1,0 +1,94 @@
+/* Okumayı Öğreniyorum: slayt düzeni. Görünüm mr-ders'in Manâ sayfasıyla aynı ailedendir. */
+@font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url(../font/source-sans-3-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212; }
+@font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url(../font/source-sans-3-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1EFF; }
+@font-face { font-family: "Source Sans 3"; font-weight: 700; font-display: swap; src: url(../font/source-sans-3-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212; }
+@font-face { font-family: "Source Sans 3"; font-weight: 700; font-display: swap; src: url(../font/source-sans-3-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1EFF; }
+@font-face { font-family: "Amiri"; font-weight: 400; font-display: swap; src: url(../font/amiri-arabic-400-normal.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+
+:root { --murekkep: #222; --soluk: #666; --cizgi: #e6e6e6; --mavi: #457b9d; --altin: #a8740a; color-scheme: light; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; color: var(--murekkep); background: #fff; min-height: 100svh; display: flex; flex-direction: column; }
+
+/* slayt, düğmelerle birlikte pencereye sığacak genişliği alır */
+.deste { width: min(100% - 1.5rem, (100svh - 78px) / .632, 1500px); margin: auto; padding: .7rem 0; }
+.slayt { display: none; }
+.slayt.acik { display: block; }
+.kart { container-type: inline-size; border: 1.5px solid var(--cizgi); border-radius: 14px; background: #fff; }
+.kart > * { margin-inline: 2.8cqw; }
+.baslik { display: flex; align-items: center; justify-content: space-between; gap: 2cqw; min-height: calc(clamp(40px, 4.4cqw, 64px) + 1.1cqw + 1px); padding-block: .55cqw; border-bottom: 1px solid var(--cizgi); }
+.baslik h1 { margin: 0; font-size: clamp(1.02rem, 2.4cqw, 2.3rem); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+
+.sahne { position: relative; margin-block: 1.2cqw 2.2cqw; aspect-ratio: 904 / 496; border-radius: 12px; overflow: hidden; background: #070d22; }
+.sahne canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* başlığın sağındaki yıldız: tıklanınca görselin altında isim ve âyet açılır */
+.yildiz { flex: none; width: clamp(40px, 4.4cqw, 64px); aspect-ratio: 1; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 8px; }
+.yildiz::before { content: ""; display: block; width: 52%; aspect-ratio: 1; margin: auto; background: var(--altin); transition: transform .35s;
+  clip-path: polygon(50% 0, 61.8% 35.1%, 98.8% 35.1%, 68.9% 57.3%, 80.4% 93%, 50% 71%, 19.6% 93%, 31.1% 57.3%, 1.2% 35.1%, 38.2% 35.1%); }
+.yildiz:hover::before { transform: scale(1.15); }
+.yildiz[aria-expanded="true"]::before { transform: rotate(72deg) scale(1.1); }
+.isim { position: absolute; inset: auto 0 0 0; display: flex; align-items: center; justify-content: space-between; gap: 3cqw; padding: 1.7cqw 2.6cqw 1.8cqw;
+  background: #fdf8ec; border-top: 2px solid var(--altin); color: var(--murekkep); visibility: hidden; transform: translateY(100%); transition: transform .4s, visibility .4s; }
+.isim.acik { visibility: visible; transform: none; }
+.isim-yazi { flex: 1 1 62%; }
+.isim b { white-space: nowrap; font-size: clamp(1.15rem, 2.8cqw, 2.6rem); line-height: 1.1; }
+.isim p { margin: .5cqw 0 0; font-size: clamp(.86rem, 1.72cqw, 1.6rem); line-height: 1.32; text-wrap: pretty; }
+.isim i { color: var(--soluk); }
+.isim p:only-child { margin: 0; font-size: clamp(1rem, 2.2cqw, 2.1rem); }        /* isim yoksa yalnız âyet */
+.isim-ar { flex: 0 1 auto; max-width: 40%; font-family: "Amiri", "Traditional Arabic", "Noto Naskh Arabic", serif; font-size: clamp(1.25rem, 3.3cqw, 3.1rem); line-height: 1.75; color: var(--altin); text-align: right; text-wrap: balance; }
+
+.isim-ar.tek { flex: none; max-width: none; white-space: nowrap; font-size: clamp(1rem, 2.5cqw, 2.4rem); }        /* uzun âyet tek satırda */
+.isim-ar span { white-space: nowrap; }        /* âyet yalnız durak yerinden bölünsün */
+
+/* şerit açılınca altındaki koyu görsel köşelerden sızmasın */
+.sahne:has(.isim.acik) { background: none; transition: background 0s .4s; }
+.sahne:has(.isim.acik) canvas { clip-path: inset(0 0 5% 0); transition: clip-path 0s .4s; }
+
+/* görünmez düğme: büyütecin üstünde durur; yaklaşınca bütün görseli kaplar */
+.mercek { position: absolute; margin: 0; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 50%; }
+.mercek[hidden] { display: none; }
+.mercek.yer { width: max(5.5%, 44px); aspect-ratio: 1; translate: -50% -50%; cursor: pointer; }
+.mercek.tam { inset: 0; width: 100%; height: 100%; border-radius: 12px; }
+.mercek.geri-don { cursor: zoom-out; }
+.mercek[aria-pressed="true"] { inset: 0 !important; width: 100% !important; height: 100% !important; border-radius: 12px; cursor: zoom-out; }
+
+.cubuk { position: relative; display: flex; align-items: center; justify-content: center; gap: 1rem; margin: .75rem 0 0; }
+.dugme { border: 1px solid var(--mavi); background: transparent; color: var(--mavi); border-radius: 6px; padding: .45rem 1rem; font: inherit; font-size: 1rem; min-width: 8.5rem; cursor: pointer; }
+.dugme:hover:not(:disabled) { background: var(--mavi); color: #fff; }
+.dugme:disabled { opacity: .4; cursor: default; }
+.ses { position: absolute; right: 0; top: 50%; translate: 0 -50%; width: 40px; height: 40px; padding: 8px; border: 0; background: none; color: var(--mavi); border-radius: 6px; cursor: pointer; }
+.ses:hover { background: #eef4f7; }
+.ses svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ses .govde { fill: currentColor; }
+.ses:not(.sessiz) .carpi, .ses.sessiz .dalga { display: none; }
+.sayac { min-width: 12rem; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+:is(.dugme, .yildiz, .mercek, .ses):focus-visible { outline: 3px solid var(--mavi); outline-offset: 2px; }
+.mercek:focus-visible { outline-color: #ffd98a; }
+
+@media (max-width: 640px) {
+  .deste { width: calc(100% - .8rem); margin-block: 0 auto; }
+  .baslik { min-height: 48px; }
+  .cubuk { gap: .5rem; }
+  .dugme { min-width: 0; flex: 1 1 0; padding: .6rem; }
+  .sayac { min-width: 3.4rem; }
+  .ses { position: static; translate: none; flex: none; }
+  /* dar ekranda isim ve âyet görselin üstüne binmez, altına yerleşir */
+  .sahne:has(.isim.acik) { overflow: visible; aspect-ratio: auto; border-radius: 0; background: none; }
+  .sahne:has(.isim.acik) canvas { position: relative; height: auto; aspect-ratio: 904 / 496; border-radius: 12px; clip-path: none; }
+  .isim.acik { position: static; flex-direction: column; align-items: stretch; margin-top: .5rem; border-radius: 10px; padding: .8rem; transition: none; }
+  .isim-ar { max-width: none; font-size: 1.6rem; }
+  .isim-ar.tek { font-size: 5.1cqw; }
+}
+@media (prefers-reduced-motion: reduce) { .isim, .yildiz::before { transition: none; } }
+
+/* tarayıcı sesi engelleyince görselin üstünde çıkan oynat düğmesi (muzik.js) */
+.perde { position: fixed; inset: 0; z-index: 50; cursor: pointer; transition: opacity .4s; }
+.perde.gidiyor { opacity: 0; }
+.perde button { position: absolute; display: grid; place-items: center; margin: 0; padding: 0; border: 0; border-radius: 12px; background: rgb(4 8 20 / .38); cursor: pointer; }
+.perde svg { width: clamp(64px, 11%, 150px); fill: #fff; filter: drop-shadow(0 4px 18px rgb(0 0 0 / .45)); animation: perde-nabiz 2s ease-in-out infinite; }
+.perde circle { fill: rgb(8 16 38 / .62); stroke: #fff; stroke-width: 4; }
+.perde button:hover circle { fill: rgb(8 16 38 / .85); }
+.bekliyor .ses { visibility: hidden; }
+@keyframes perde-nabiz { 50% { transform: scale(1.07); } }
+@media (prefers-reduced-motion: reduce) { .perde svg { animation: none; } }
