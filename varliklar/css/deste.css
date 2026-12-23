@@ -53,8 +53,8 @@ body { font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; color: v
 .mercek.geri-don { cursor: zoom-out; }
 .mercek[aria-pressed="true"] { inset: 0 !important; width: 100% !important; height: 100% !important; border-radius: 12px; cursor: zoom-out; }
 
-.cubuk { position: relative; display: flex; align-items: center; justify-content: center; gap: 1rem; margin: .75rem 0 0; }
-.dugme { border: 1px solid var(--mavi); background: transparent; color: var(--mavi); border-radius: 6px; padding: .45rem 1rem; font: inherit; font-size: 1rem; min-width: 8.5rem; cursor: pointer; }
+.cubuk { position: relative; display: flex; align-items: center; justify-content: center; gap: 1rem; margin: .75rem 0 0; padding-inline: 48px; }        /* yanlarda hoparlörün yeri */
+.dugme { border: 1px solid var(--mavi); background: transparent; color: var(--mavi); border-radius: 6px; padding: .45rem 1rem; font: inherit; font-size: 1rem; flex: 0 1 8.5rem; white-space: nowrap; cursor: pointer; }
 .dugme:hover:not(:disabled) { background: var(--mavi); color: #fff; }
 .dugme:disabled { opacity: .4; cursor: default; }
 .ses { position: absolute; right: 0; top: 50%; translate: 0 -50%; width: 40px; height: 40px; padding: 8px; border: 0; background: none; color: var(--mavi); border-radius: 6px; cursor: pointer; }
@@ -62,16 +62,17 @@ body { font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; color: v
 .ses svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .ses .govde { fill: currentColor; }
 .ses:not(.sessiz) .carpi, .ses.sessiz .dalga { display: none; }
-.sayac { min-width: 12rem; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sayac { flex: 0 1 12rem; min-width: 3.4rem; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
 :is(.dugme, .yildiz, .mercek, .ses):focus-visible { outline: 3px solid var(--mavi); outline-offset: 2px; }
 .mercek:focus-visible { outline-color: #ffd98a; }
 
-@media (max-width: 640px) {
+/* dar ekran; yan çevrilmiş telefon değil (o aşağıda) */
+@media (max-width: 640px) and (orientation: portrait), (max-width: 640px) and (min-height: 501px), (max-width: 640px) and (pointer: fine) {
   .deste { width: calc(100% - .8rem); margin-block: 0 auto; }
   .baslik { min-height: 48px; }
-  .cubuk { gap: .5rem; }
-  .dugme { min-width: 0; flex: 1 1 0; padding: .6rem; }
-  .sayac { min-width: 3.4rem; }
+  .cubuk { gap: .5rem; padding-inline: 0; }
+  .dugme { flex: 1 1 0; padding: .6rem; }
+  .sayac { flex: none; }
   .ses { position: static; translate: none; flex: none; }
   /* dar ekranda isim ve âyet görselin üstüne binmez, altına yerleşir */
   .sahne:has(.isim.acik) { overflow: visible; aspect-ratio: auto; border-radius: 0; background: none; }
@@ -92,3 +93,39 @@ body { font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; color: v
 .bekliyor .ses { visibility: hidden; }
 @keyframes perde-nabiz { 50% { transform: scale(1.07); } }
 @media (prefers-reduced-motion: reduce) { .perde svg { animation: none; } }
+
+/* telefon yan çevrilince: görsel ekranı doldurur, düğmeler iki yandaki boş şeritlere geçer.
+   Tarayıcı çubuğunu gizleyen tam ekranı deste.js açar. */
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  :root { --serit: max(44px, env(safe-area-inset-left), env(safe-area-inset-right)); --en: min(100vw - 2 * var(--serit), 100vh * 904 / 496); --yan: calc((100vw - var(--en)) / 2 - 43px); --alt: max(8px, env(safe-area-inset-bottom)); }
+  html { background: #050918; }
+  body { height: 100vh; min-height: 0; overflow: hidden; background: linear-gradient(#050918, #0a1430); }
+  .deste { position: relative; width: 100%; height: 100%; margin: 0; padding: 0; }
+  .kart { position: absolute; inset: 0; container-type: normal; display: grid; place-items: center; border: 0; border-radius: 0; background: none; }
+  .kart > * { margin: 0; }
+  .sahne { container-type: inline-size; width: var(--en); margin: 0; border-radius: 0; }
+  .baslik { display: contents; }
+  .baslik h1 { position: absolute; z-index: 3; top: 10px; left: 50%; width: max-content; max-width: calc(var(--en) - 1.5rem); translate: -50% 0; padding: .3rem .9rem .35rem; border-radius: 999px;
+    font-size: 1.05rem; color: #fff; background: rgb(5 9 24 / .78); pointer-events: none; animation: baslik-gecis 5s ease-in both; }        /* sayfa açılınca görünür, sonra çekilir */
+  .cubuk { display: contents; }
+  .dugme, .ses, .yildiz, .sayac { position: absolute; z-index: 4; flex: none; width: 42px; min-width: 0; margin: 0; }
+  .dugme { bottom: var(--alt); height: 42px; padding: 0; border-color: rgb(255 255 255 / .4); border-radius: 50%; background: rgb(255 255 255 / .08); font-size: 0; }
+  .dugme:hover:not(:disabled) { background: rgb(255 255 255 / .08); }
+  .dugme:active:not(:disabled) { background: rgb(255 255 255 / .3); }
+  .dugme::before { content: ""; display: block; width: 11px; height: 11px; margin: auto; border: solid #fff; border-width: 2.5px 2.5px 0 0; translate: -2px 0; rotate: 45deg; }
+  .geri::before { translate: 2px 0; rotate: -135deg; }
+  .geri, .sayac { left: var(--yan); }
+  .ileri, .ses, .yildiz { right: var(--yan); }
+  .sayac { top: 16px; font-size: .9rem; color: #dfe6f5; }
+  .yildiz { top: 6px; height: 42px; aspect-ratio: auto; }
+  .yildiz::before { width: 24px; background: #f0b93a; }
+  .ses { top: 52px; height: 42px; translate: none; color: #dfe6f5; }
+  .ses:hover { background: none; }
+}
+@supports (height: 100dvh) {
+  @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+    :root { --en: min(100vw - 2 * var(--serit), 100dvh * 904 / 496); }
+    body { height: 100dvh; }
+  }
+}
+@keyframes baslik-gecis { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }

@@ -48,6 +48,31 @@
   git(k0 < 0 ? 0 : k0, k0 < 0);
 })();
 
+// Telefon yan çevrilince tam ekran, dik çevrilince normal görünüm. Tarayıcı dönüşte izin vermezse ilk dokunuşta açılır.
+// Tam ekran desteği olmayan telefonda (iPhone) yalnız düzen ekranı doldurur (deste.css).
+(function () {
+  var kok = document.documentElement, yon = window.screen && screen.orientation, bizden = false, vazgecti = false;
+  if (!kok.requestFullscreen || !yon || !yon.addEventListener) return;
+  function telefon() { return Math.min(screen.width, screen.height) <= 500 && matchMedia('(pointer: coarse)').matches; }
+  function yanda() { return /^landscape/.test(yon.type); }
+  function ac() {
+    if (vazgecti || document.fullscreenElement || !telefon() || !yanda()) return;
+    var p = kok.requestFullscreen({ navigationUI: 'hide' });
+    if (p) p.then(function () { bizden = true; }, function () {});
+  }
+  yon.addEventListener('change', function () {
+    vazgecti = false;
+    if (yanda()) ac();
+    else if (bizden && document.fullscreenElement) document.exitFullscreen().catch(function () {});
+  });
+  document.addEventListener('click', ac);
+  document.addEventListener('fullscreenchange', function () {
+    if (document.fullscreenElement) return;
+    if (bizden && yanda()) vazgecti = true;                           // kullanıcı kendisi çıktı: yeniden dönene kadar zorlama
+    bizden = false;
+  });
+})();
+
 // Sahne(id, ciz): canvas'ı 904 × 496 birimlik alana ölçekler ve yalnız görünürken çizer.
 // ciz(ctx, t, dt): t sayfa açıldığından beri geçen süre (s); sayfaya her dönüşte 0'dan başlar.
 window.Sahne = function (id, ciz) {
