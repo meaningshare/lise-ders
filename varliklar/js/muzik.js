@@ -7,6 +7,7 @@
   var DUZEY = 1;                                                      // ses düzeyi (0–1)
   var dugme = document.querySelector('.ses'), acik = true, hedef = 0, son = null, donuyor = false;
   var ses = new Audio('varliklar/ses/fon.mp3?s=2'); ses.loop = true; ses.preload = 'auto'; ses.volume = 0;
+  var ayarli = (function () { var a = new Audio(); a.volume = 0.5; return a.volume === 0.5; })();        // iPhone'da ses düzeyi hep 1 kalır: kısmadan durdur
   var OLAY = ['pointerdown', 'pointerup', 'click', 'touchend', 'keydown'];
 
   function goster() {
@@ -19,7 +20,7 @@
     if (ses.volume === hedef || Math.abs(hedef - ses.volume) < 0.001) { donuyor = false; son = null; if (!hedef) { ses.pause(); goster(); } return; }
     requestAnimationFrame(kis);
   }
-  function duzey(h) { hedef = h; if (!donuyor) { donuyor = true; son = null; requestAnimationFrame(kis); } }
+  function duzey(h) { hedef = h; if (!ayarli) { if (!h) { ses.pause(); goster(); } return; } if (!donuyor) { donuyor = true; son = null; requestAnimationFrame(kis); } }
   function cal() {
     var p = ses.play();
     if (p && p.then) p.then(function () { birak(); kaldir(); duzey(DUZEY); goster(); }, function (h) { goster(); if (h && h.name === 'NotAllowedError' && !denendi) perdele(); denendi = true; });

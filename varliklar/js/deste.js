@@ -28,10 +28,11 @@
   });
   window.addEventListener('hashchange', function () { var k = bul(location.hash); if (k >= 0) git(k, true); });
   var x0 = null;                                                      // telefonda parmakla kaydırma
-  deste.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  function yer(p) { return Sahne.donuk() ? p.clientY : p.clientX; }   // sayfa çeyrek tur dönükse soldan sağa = yukarıdan aşağı
+  deste.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? yer(e.touches[0]) : null; }, { passive: true });
   deste.addEventListener('touchend', function (e) {
     if (x0 === null) return;
-    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    var dx = yer(e.changedTouches[0]) - x0; x0 = null;
     if (Math.abs(dx) > 50) adim(dx < 0 ? 1 : -1);
   });
 
@@ -48,27 +49,29 @@
   git(k0 < 0 ? 0 : k0, k0 < 0);
 })();
 
-// Telefon yan çevrilince tam ekran, dik çevrilince normal görünüm. Tarayıcı dönüşte izin vermezse ilk dokunuşta açılır.
+// Telefonda sunum hep yatay durur: dik tutulan telefonda sayfayı deste.css döndürür. İlk dokunuşta tam ekran açılır ve
+// ekran yatay konuma kilitlenir; tarayıcılar bunlara dokunmadan izin vermez.
 // Tam ekran desteği olmayan telefonda (iPhone) yalnız düzen ekranı doldurur (deste.css).
 (function () {
   var kok = document.documentElement, yon = window.screen && screen.orientation, bizden = false, vazgecti = false;
-  if (!kok.requestFullscreen || !yon || !yon.addEventListener) return;
+  if (!kok.requestFullscreen) return;
   function telefon() { return Math.min(screen.width, screen.height) <= 500 && matchMedia('(pointer: coarse)').matches; }
-  function yanda() { return /^landscape/.test(yon.type); }
-  function ac() {
-    if (vazgecti || document.fullscreenElement || !telefon() || !yanda()) return;
-    var p = kok.requestFullscreen({ navigationUI: 'hide' });
-    if (p) p.then(function () { bizden = true; }, function () {});
+  function kilitle() {
+    if (!yon || !yon.lock) return;
+    try { var k = yon.lock('landscape'); if (k && k.catch) k.catch(function () {}); } catch (h) {}
   }
-  yon.addEventListener('change', function () {
-    vazgecti = false;
-    if (yanda()) ac();
-    else if (bizden && document.fullscreenElement) document.exitFullscreen().catch(function () {});
+  function ac() {
+    if (vazgecti || document.fullscreenElement || !telefon()) return;
+    var p = kok.requestFullscreen({ navigationUI: 'hide' });
+    if (p) p.then(function () { bizden = true; kilitle(); }, function () {});
+  }
+  if (yon && yon.addEventListener) yon.addEventListener('change', function () {
+    if (/^landscape/.test(yon.type)) { vazgecti = false; ac(); }
   });
   document.addEventListener('click', ac);
   document.addEventListener('fullscreenchange', function () {
     if (document.fullscreenElement) return;
-    if (bizden && yanda()) vazgecti = true;                           // kullanıcı kendisi çıktı: yeniden dönene kadar zorlama
+    if (bizden) vazgecti = true;                                      // kullanıcı kendisi çıktı: telefonu yan çevirene kadar zorlama
     bizden = false;
   });
 })();
@@ -80,7 +83,7 @@ window.Sahne = function (id, ciz) {
   function kare(simdi) {
     requestAnimationFrame(kare);
     if (cv.offsetParent === null) { son = null; t = 0; return; }
-    var w = Math.round(cv.getBoundingClientRect().width * Math.min(window.devicePixelRatio || 1, 2));
+    var w = Math.round(Sahne.en(cv) * Math.min(window.devicePixelRatio || 1, 2));
     if (w > 0 && w !== cv.width) { cv.width = w; cv.height = Math.round(w * 496 / 904); }
     var dt = son === null ? 0 : Math.min((simdi - son) / 1000, 0.05);
     son = simdi; t += dt;
@@ -92,6 +95,8 @@ window.Sahne = function (id, ciz) {
 };
 
 // ---- görsellerin ortak yardımcıları
+Sahne.donuk = function () { return matchMedia('(orientation: portrait) and (max-width: 500px) and (pointer: coarse)').matches; };        // deste.css'teki koşulla aynı
+Sahne.en = function (cv) { var r = cv.getBoundingClientRect(); return Math.max(r.width, r.height); };        // sayfa dönükken de görselin uzun kenarı
 Sahne.YAZI = '"Source Sans 3", "Segoe UI", system-ui, sans-serif';
 Sahne.rasgele = function (a) { return function () { a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };

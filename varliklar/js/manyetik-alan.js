@@ -256,7 +256,7 @@
   function frame(now) {
     requestAnimationFrame(frame);
     if (cv.offsetParent === null) return;                    // slayt görünmüyorsa çizme
-    var w = Math.round(cv.getBoundingClientRect().width * (window.devicePixelRatio || 1));
+    var w = Math.round(Sahne.en(cv) * (window.devicePixelRatio || 1));
     if (w > 0 && w !== cv.width) { cv.width = w; cv.height = Math.round(w * H0 / W0); }
     scale = cv.width / W0;
     if (t0 === null) t0 = now;

@@ -66,8 +66,8 @@ body { font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; color: v
 :is(.dugme, .yildiz, .mercek, .ses):focus-visible { outline: 3px solid var(--mavi); outline-offset: 2px; }
 .mercek:focus-visible { outline-color: #ffd98a; }
 
-/* dar ekran; yan çevrilmiş telefon değil (o aşağıda) */
-@media (max-width: 640px) and (orientation: portrait), (max-width: 640px) and (min-height: 501px), (max-width: 640px) and (pointer: fine) {
+/* dar pencere; telefon değil (o aşağıda) */
+@media (max-width: 640px) and (pointer: fine), (max-width: 640px) and (pointer: none), (min-width: 501px) and (max-width: 640px) and (min-height: 501px) {
   .deste { width: calc(100% - .8rem); margin-block: 0 auto; }
   .baslik { min-height: 48px; }
   .cubuk { gap: .5rem; padding-inline: 0; }
@@ -94,19 +94,21 @@ body { font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; color: v
 @keyframes perde-nabiz { 50% { transform: scale(1.07); } }
 @media (prefers-reduced-motion: reduce) { .perde svg { animation: none; } }
 
-/* telefon yan çevrilince: görsel ekranı doldurur, düğmeler iki yandaki boş şeritlere geçer.
+/* telefon: sunum hep yatay durur. Başlık üstteki şeritte sürekli görünür (--bas), görsel kalan yeri doldurur,
+   düğmeler iki yandaki boş şeritlere geçer.
+   --gen, --yuk: yatay duran sayfanın genişliği, yüksekliği. Telefon dikken sayfa çeyrek tur döndürülür (aşağıda).
    Tarayıcı çubuğunu gizleyen tam ekranı deste.js açar. */
-@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
-  :root { --serit: max(44px, env(safe-area-inset-left), env(safe-area-inset-right)); --en: min(100vw - 2 * var(--serit), 100vh * 904 / 496); --yan: calc((100vw - var(--en)) / 2 - 43px); --alt: max(8px, env(safe-area-inset-bottom)); }
-  html { background: #050918; }
-  body { height: 100vh; min-height: 0; overflow: hidden; background: linear-gradient(#050918, #0a1430); }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse), (orientation: portrait) and (max-width: 500px) and (pointer: coarse) {
+  :root { --gen: 100vw; --yuk: 100vh; --bas: 38px; --serit: max(44px, env(safe-area-inset-left), env(safe-area-inset-right)); --alt: max(8px, env(safe-area-inset-bottom));
+    --en: min(var(--gen) - 2 * var(--serit), (var(--yuk) - var(--bas)) * 904 / 496); --yan: calc((var(--gen) - var(--en)) / 2 - 43px); }
+  html { background: #050918; overflow: hidden; overscroll-behavior: none; }
+  body { position: fixed; top: 0; left: 0; width: var(--gen); height: var(--yuk); min-height: 0; overflow: hidden; overscroll-behavior: none; touch-action: pinch-zoom; background: linear-gradient(#050918, #0a1430); }
   .deste { position: relative; width: 100%; height: 100%; margin: 0; padding: 0; }
-  .kart { position: absolute; inset: 0; container-type: normal; display: grid; place-items: center; border: 0; border-radius: 0; background: none; }
+  .kart { position: absolute; inset: 0; padding-top: var(--bas); container-type: normal; display: grid; place-items: center; border: 0; border-radius: 0; background: none; }
   .kart > * { margin: 0; }
   .sahne { container-type: inline-size; width: var(--en); margin: 0; border-radius: 0; }
   .baslik { display: contents; }
-  .baslik h1 { position: absolute; z-index: 3; top: 10px; left: 50%; width: max-content; max-width: calc(var(--en) - 1.5rem); translate: -50% 0; padding: .3rem .9rem .35rem; border-radius: 999px;
-    font-size: 1.05rem; color: #fff; background: rgb(5 9 24 / .78); pointer-events: none; animation: baslik-gecis 5s ease-in both; }        /* sayfa açılınca görünür, sonra çekilir */
+  .baslik h1 { position: absolute; top: 0; left: 50%; translate: -50% 0; width: max-content; max-width: var(--en); line-height: var(--bas); white-space: nowrap; font-size: clamp(1rem, 3.2vmax, 1.25rem); color: #fff; }
   .cubuk { display: contents; }
   .dugme, .ses, .yildiz, .sayac { position: absolute; z-index: 4; flex: none; width: 42px; min-width: 0; margin: 0; }
   .dugme { bottom: var(--alt); height: 42px; padding: 0; border-color: rgb(255 255 255 / .4); border-radius: 50%; background: rgb(255 255 255 / .08); font-size: 0; }
@@ -121,11 +123,17 @@ body { font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; color: v
   .yildiz::before { width: 24px; background: #f0b93a; }
   .ses { top: 52px; height: 42px; translate: none; color: #dfe6f5; }
   .ses:hover { background: none; }
+  .perde { position: absolute; }
+  .perde button { inset: 0 !important; width: 100% !important; height: 100% !important; border-radius: 0; }
 }
 @supports (height: 100dvh) {
-  @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
-    :root { --en: min(100vw - 2 * var(--serit), 100dvh * 904 / 496); }
-    body { height: 100dvh; }
-  }
+  @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { :root { --yuk: 100dvh; } }
 }
-@keyframes baslik-gecis { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+/* telefon dik: sayfa saat yönünde çeyrek tur döner; üst kenarı ekranın sağına gelir */
+@media (orientation: portrait) and (max-width: 500px) and (pointer: coarse) {
+  :root { --gen: 100vh; --yuk: 100vw; --serit: max(44px, env(safe-area-inset-top), env(safe-area-inset-bottom)); --alt: max(8px, env(safe-area-inset-left)); }
+  body { transform-origin: 0 0; transform: translateX(var(--yuk)) rotate(90deg); }
+}
+@supports (height: 100dvh) {
+  @media (orientation: portrait) and (max-width: 500px) and (pointer: coarse) { :root { --gen: 100dvh; } }
+}
