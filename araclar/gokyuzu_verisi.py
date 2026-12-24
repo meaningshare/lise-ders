@@ -5,7 +5,7 @@ Kaynaklar:
       npm pack d3-celestial && tar xzf d3-celestial-*.tgz   →  package/data
   Takımyıldız sınırları: Uluslararası Astronomi Birliği (IAU, Delporte 1930); astropy get_constellation (Roman 1987).
 
-Koordinatlar J2000 ekliptiğindedir (boylam, enlem; derece). Avcı bölgesi J2000 sağ açıklık ve dik açıklıktır.
+Koordinatlar J2000 ekliptiğindedir (boylam, enlem; derece). 2. sayfanınkiler J2000 sağ açıklık ve dik açıklıktır.
 Kullanım:  pip install astropy numpy ;  python araclar/gokyuzu_verisi.py <package/data klasörü>
 """
 import json
@@ -105,13 +105,32 @@ for n in sorted(range(13), key=lambda n: (burc[(n + 1) % 13]["bas"] - burc[n]["b
 
 arka = [[round(float(L[i]), 1), round(float(B[i]), 1), round(float(Y[i, 2]), 1), renk(Y[i, 3])]
         for i in np.argsort(Y[:, 2]) if Y[i, 2] < 4.4 and abs(B[i]) < 42]
-avci = [[round(float(Y[i, 0]), 2), round(float(Y[i, 1]), 2), round(float(Y[i, 2]), 1), renk(Y[i, 3])]
-        for i in np.argsort(Y[:, 2]) if Y[i, 2] < 5.9 and abs((Y[i, 0] - 84 + 180) % 360 - 180) < 30 and abs(Y[i, 1]) < 17]
+# 2. sayfa: ünlü takımyıldızların şekilleri ve bütün gökyüzü (J2000 sağ açıklık, dik açıklık)
+UNLU = ["UMa", "UMi", "Cas", "Ori", "Tau", "CMa", "Sco", "Cyg"]
+unlu, sekil = {}, []
+for k in UNLU:
+    nokta, no, kol = [], {}, []
+    for parca in cizgi[k]:
+        c = []
+        for r, d in parca:
+            a = (round(r % 360, 2), round(d, 2))
+            if a not in no:
+                q = int(np.argmin(((Y[:, 0] - a[0] + 180) % 360 - 180) ** 2 * np.cos(np.radians(d)) ** 2 + (Y[:, 1] - d) ** 2))
+                no[a] = len(nokta)
+                sekil.append(q)
+                nokta.append([a[0], a[1], round(float(Y[q, 2]), 1), renk(Y[q, 3])])
+            c.append(no[a])
+        kol.append(c)
+    unlu[k] = {"yildiz": nokta, "cizgi": kol}
+ulker = (np.abs(Y[:, 0] - 56.8) < 0.9) & (np.abs(Y[:, 1] - 24.1) < 0.8)
+gok = [[round(float(Y[i, 0]), 1 + bool(ulker[i])), round(float(Y[i, 1]), 1 + bool(ulker[i])), round(float(Y[i, 2]), 1), renk(Y[i, 3])]
+       for i in np.argsort(Y[:, 2]) if (Y[i, 2] < 5.0 or ulker[i]) and i not in set(sekil)]
 
 js = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":"))
 DST.write_text(
     "// Gökyüzü verisi; araclar/gokyuzu_verisi.py üretir, elle değiştirilmez.\n"
     "// Yıldızlar ve çizgiler: d3-celestial (Hipparcos; LISANS-d3-celestial.txt). Sınırlar: IAU. Yıldız: [boylam, enlem, parlaklık (kadir), renk].\n"
     "window.GOKYUZU = {\n  // Güneş'in önünden geçtiği 13 takımyıldız; bas: Güneş'in girdiği boylam (J2000 ekliptik); yaz: adın yeri\n  burc: [\n    "
-    + ",\n    ".join(js(b) for b in burc) + "],\n  arka: " + js(arka) + ",\n  // Avcı'nın çevresi: [sağ açıklık, dik açıklık, parlaklık, renk]\n  avci: " + js(avci) + "\n};\n", encoding="utf-8")
-print([(b["ad"], b["bas"]) for b in burc], len(arka), len(avci), DST.stat().st_size)
+    + ",\n    ".join(js(b) for b in burc) + "],\n  arka: " + js(arka) + ",\n  // 2. sayfa: [sağ açıklık, dik açıklık, parlaklık, renk]\n  unlu: {\n    "
+    + ",\n    ".join(f'"{k}": {js(v)}' for k, v in unlu.items()) + "},\n  gok: " + js(gok) + "\n};\n", encoding="utf-8")
+print([(b["ad"], b["bas"]) for b in burc], len(arka), len(gok), DST.stat().st_size)
