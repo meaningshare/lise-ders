@@ -5,13 +5,11 @@
 //
 // Gerçek olanlar: yıldızların yerleri, takımyıldız sınırları (IAU), Güneş'in o tarihteki yeri (hata < 0,02°), mevsimler (eksenin yönü),
 // eksen yalpasının hızı (yılda 50,29 yay saniyesi; bir tur ≈ 26.000 yıl). Temsilî olanlar: boyutlar, uzaklıklar, gündüz yıldızların görünmesi.
-// Gazetedeki burçlar yıldızlara değil takvime bağlıdır: ilkbahar gün-gece eşitliğinden başlayan 30'ar derecelik 12 dilim.
 (function () {
   var TAU = 2 * Math.PI, W = 904, H = 496, RAD = Math.PI / 180, yumusak = Sahne.yumusak, yazi = Sahne.yazi, i, j;
   function ara(a, b, u) { return a + (b - a) * u; }
   function sar(d) { return d - 360 * Math.round(d / 360); }            // −180 … 180
   var AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
-  var GAZETE = ['Koç', 'Boğa', 'İkizler', 'Yengeç', 'Aslan', 'Başak', 'Terazi', 'Akrep', 'Yay', 'Oğlak', 'Kova', 'Balık'];
   var GUN = 864e5, YALPA = 50.29 / 3600, GERI = 2000, BURC = GOKYUZU.burc, N = BURC.length;
   BURC.forEach(function (b, k) { b.son = BURC[(k + 1) % N].bas; b.gen = (b.son - b.bas + 360) % 360; b.orta = b.bas + b.gen / 2; });
 
@@ -167,18 +165,16 @@
     }
 
     // göstergeler
-    var gz = GAZETE[Math.floor(((lt % 360) + 360) % 360 / 30)], ad = BURC[k0].ad;
     ctx.textAlign = 'left';
     if (u < 0.5 && Math.abs(zaman - bugun) < GUN / 2) yazi(ctx, 'Bugün', 26, 440, 16, 700, '#ffe2a0', 1);
     yazi(ctx, tar.getDate() + ' ' + AY[tar.getMonth()], 26, 472, 29, 700, '#f0f4ff', 1);
     ctx.textAlign = 'right';
-    yazi(ctx, 'Güneş’in arkasındaki', W - 26, 418, 16, 400, 'rgba(220,229,250,0.95)', 1);
-    yazi(ctx, ad, W - 26, 448, 29, 700, '#ffe2a0', 1);
-    yazi(ctx, 'Gazetede yazan: ' + gz, W - 26, 474, 17, 400, gz === ad ? 'rgba(178,222,190,0.95)' : 'rgba(255,170,150,0.95)', 1);
+    yazi(ctx, 'Güneş’in arkasındaki', W - 26, 442, 16, 400, 'rgba(220,229,250,0.95)', 1);
+    yazi(ctx, BURC[k0].ad, W - 26, 472, 29, 700, '#ffe2a0', 1);
 
     ctx.textAlign = 'left'; a = 1 - yumusak(u / 0.4); c = yumusak((u - 0.6) / 0.4);
     if (a > 0.01) kutu(ctx, 'Bugünkü gökyüzü', 'Güneş yılda 13 takımyıldızın önünden geçer: 12 burç ve Yılancı', a);
-    if (c > 0.01) kutu(ctx, '2000 yıl önceki gökyüzü', 'Gazete burçları bu göğe göre; Dünya’nın ekseni yalpaladığı için gök ≈ 28° kaydı', c);
+    if (c > 0.01) kutu(ctx, '2000 yıl önceki gökyüzü', 'Dünya’nın ekseni yavaşça yalpaladığı için gök o günden beri ≈ 28° kaydı', c);
     if (u > 0 && u < 1) { ctx.textAlign = 'center'; r = Math.min(1, 6 * u * (1 - u)); yazi(ctx, Math.round(GERI * ge / 50) * 50 + ' yıl önce', W / 2, 92, 24, 700, 'rgba(255,226,160,' + r.toFixed(3) + ')', r); }
   });
   function kutu(ctx, bir, iki, a) {
