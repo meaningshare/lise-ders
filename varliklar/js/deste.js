@@ -49,32 +49,8 @@
   git(k0 < 0 ? 0 : k0, k0 < 0);
 })();
 
-// Telefonda sunum hep yatay durur: dik tutulan telefonda sayfayı deste.css döndürür. İlk dokunuşta tam ekran açılır ve
-// ekran yatay konuma kilitlenir; tarayıcılar bunlara dokunmadan izin vermez.
-// Tam ekran desteği olmayan telefonda (iPhone) yalnız düzen ekranı doldurur (deste.css).
-(function () {
-  var kok = document.documentElement, yon = window.screen && screen.orientation, bizden = false, vazgecti = false;
-  if (!kok.requestFullscreen) return;
-  function telefon() { return Math.min(screen.width, screen.height) <= 500 && matchMedia('(pointer: coarse)').matches; }
-  function kilitle() {
-    if (!yon || !yon.lock) return;
-    try { var k = yon.lock('landscape'); if (k && k.catch) k.catch(function () {}); } catch (h) {}
-  }
-  function ac() {
-    if (vazgecti || document.fullscreenElement || !telefon()) return;
-    var p = kok.requestFullscreen({ navigationUI: 'hide' });
-    if (p) p.then(function () { bizden = true; kilitle(); }, function () {});
-  }
-  if (yon && yon.addEventListener) yon.addEventListener('change', function () {
-    if (/^landscape/.test(yon.type)) { vazgecti = false; ac(); }
-  });
-  document.addEventListener('click', ac);
-  document.addEventListener('fullscreenchange', function () {
-    if (document.fullscreenElement) return;
-    if (bizden) vazgecti = true;                                      // kullanıcı kendisi çıktı: telefonu yan çevirene kadar zorlama
-    bizden = false;
-  });
-})();
+// Telefonda sunum hep yatay durur; bunu deste.css yapar. Tam ekran (requestFullscreen) bilerek kullanılmaz: tarayıcı her
+// girişte "tam ekrandan çıkmak için…" uyarısı gösterir ve sayfa bunu kapatamaz.
 
 // Sahne(id, ciz): canvas'ı 904 × 496 birimlik alana ölçekler ve yalnız görünürken çizer.
 // ciz(ctx, t, dt): t sayfa açıldığından beri geçen süre (s); sayfaya her dönüşte 0'dan başlar.
