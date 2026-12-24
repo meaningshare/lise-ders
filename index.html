@@ -34,7 +34,47 @@
     </div>
   </section>
 
-  <!-- 2 · Güneş ve gezegenlerin boyutları — görsel: varliklar/js/gezegenler.js -->
+  <!-- 2 · Takımyıldız (Avcı) — görsel: varliklar/js/takimyildiz.js -->
+  <section class="slayt" id="takimyildiz">
+    <div class="kart">
+      <div class="baslik">
+        <h1>Takımyıldızdaki yıldızlar yan yana mı?</h1>
+        <button class="yildiz" type="button" aria-expanded="false" aria-controls="isim-takimyildiz" aria-label="Âyeti göster ya da gizle"></button>
+      </div>
+      <div class="sahne">
+        <canvas id="c-takimyildiz" role="img" aria-label="Hareketli görsel: Avcı (Orion) takımyıldızı önce Dünya’dan göründüğü gibi çizilir. Sonra bakış yana kayar; yıldızların bize uzaklıklarının çok farklı olduğu görünür: Bellatrix yaklaşık 250, Betelgeuse 550, Saiph 650, Rigel 860, kemerdeki üç yıldız 1200, Meissa 1300 ışık yılı."></canvas>
+        <button class="mercek tam" id="b-takimyildiz" type="button" aria-label="Yandan bak"></button>
+        <aside class="isim" id="isim-takimyildiz">
+          <div class="isim-yazi">
+            <p>Andolsun biz, gökte birtakım burçlar yarattık ve bakanlar için onu süsledik. <i>(Hicr, 16)</i></p>
+          </div>
+          <div class="isim-ar" lang="ar" dir="rtl">وَلَقَدْ جَعَلْنَا فِى ٱلسَّمَآءِ بُرُوجًا وَزَيَّنَّـٰهَا لِلنَّـٰظِرِينَ</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Burçlar — görsel: varliklar/js/burclar.js -->
+  <section class="slayt" id="burclar">
+    <div class="kart">
+      <div class="baslik">
+        <h1>Güneş hangi burçların önünden geçer?</h1>
+        <button class="yildiz" type="button" aria-expanded="false" aria-controls="isim-burclar" aria-label="Âyeti göster ya da gizle"></button>
+      </div>
+      <div class="sahne">
+        <canvas id="c-burclar" role="img" aria-label="Hareketli görsel: Dünya Güneş’in çevresinde dolanırken Güneş’in arkasındaki takımyıldızlar sırayla değişir. Güneş bir yılda 13 takımyıldızın önünden geçer: 12 burç ve Yılancı. Tıklanınca gökyüzü 2000 yıl öncesine kayar; gazetelerdeki burç tarihleri o göğe göredir."></canvas>
+        <button class="mercek tam" id="b-burclar" type="button" aria-label="Gökyüzünü 2000 yıl öncesine götür"></button>
+        <aside class="isim" id="isim-burclar">
+          <div class="isim-yazi">
+            <p>Gökte burçları var eden, onların içinde bir kandil (güneş) ve nurlu bir ay barındıran Allah, yüceler yücesidir. <i>(Furkân, 61)</i></p>
+          </div>
+          <div class="isim-ar" lang="ar" dir="rtl">تَبَارَكَ ٱلَّذِى جَعَلَ فِى ٱلسَّمَآءِ بُرُوجًا وَجَعَلَ فِيهَا سِرَٰجًا وَقَمَرًا مُّنِيرًا</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Güneş ve gezegenlerin boyutları — görsel: varliklar/js/gezegenler.js -->
   <section class="slayt" id="gezegenler">
     <div class="kart">
       <div class="baslik">
@@ -55,7 +95,7 @@
     </div>
   </section>
 
-  <!-- 3 · Dünyada manyetik alan nasıl oluşur? — görsel: varliklar/js/manyetik-alan.js (mr-ders'ten) -->
+  <!-- 5 · Dünyada manyetik alan nasıl oluşur? — görsel: varliklar/js/manyetik-alan.js (mr-ders'ten) -->
   <section class="slayt" id="manyetik-alan">
     <div class="kart">
       <div class="baslik">
@@ -74,7 +114,7 @@
     </div>
   </section>
 
-  <!-- 4 · Manyetik alan Güneş rüzgârını nasıl saptırır? — görsel: varliklar/js/gunes-ruzgari.js (mr-ders'ten) -->
+  <!-- 6 · Manyetik alan Güneş rüzgârını nasıl saptırır? — görsel: varliklar/js/gunes-ruzgari.js (mr-ders'ten) -->
   <section class="slayt" id="gunes-ruzgari">
     <div class="kart">
       <div class="baslik">
@@ -93,7 +133,7 @@
     </div>
   </section>
 
-  <!-- 5 · Manyetik alan protonları döndürür (presesyon) — görsel: varliklar/js/proton.js (mr-ders'ten) -->
+  <!-- 7 · Manyetik alan protonları döndürür (presesyon) — görsel: varliklar/js/proton.js (mr-ders'ten) -->
   <section class="slayt" id="proton">
     <div class="kart">
       <div class="baslik">
@@ -112,7 +152,7 @@
     </div>
   </section>
 
-  <!-- 6 · Hücre — görsel: varliklar/js/hucre.js -->
+  <!-- 8 · Hücre — görsel: varliklar/js/hucre.js -->
   <section class="slayt" id="hucre">
     <div class="kart">
       <div class="baslik">
@@ -144,6 +184,9 @@
 
 <script src="varliklar/js/deste.js?s=7"></script>
 <script src="varliklar/js/samanyolu.js?s=5"></script>
+<script src="varliklar/js/gokyuzu.js?s=1"></script>
+<script src="varliklar/js/takimyildiz.js?s=1"></script>
+<script src="varliklar/js/burclar.js?s=1"></script>
 <script src="varliklar/js/gezegenler.js?s=5"></script>
 <script src="varliklar/js/manyetik-alan.js?s=2"></script>
 <script src="varliklar/js/gunes-ruzgari.js?s=2"></script>

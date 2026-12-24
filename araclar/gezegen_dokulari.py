@@ -1,4 +1,4 @@
-"""2. sayfadaki Güneş ve gezegenlerin yüzey haritalarını hazırlar: varliklar/img/gezegen/*.webp (1024 × 512, enlem-boylam).
+"""4. sayfadaki Güneş ve gezegenlerin yüzey haritalarını hazırlar: varliklar/img/gezegen/*.webp (1024 × 512, enlem-boylam).
 
 Kaynaklar (kamu malı NASA görselleri; klasör yolu bağımsız değişken olarak verilir):
   Jupiter.jpg, Saturn.jpg, Mars.jpg, Neptune.jpg   github.com/nasa/NASA-3D-Resources › Images and Textures

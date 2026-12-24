@@ -1,4 +1,4 @@
-// 6. sayfa: hücrenin içindeki faaliyetler.
+// 8. sayfa: hücrenin içindeki faaliyetler.
 // Görünümler: 0 bütün hücre · 1 ribozom (protein üretimi) · 2 kinezin (taşıma) · 3 ATP sentaz (enerji). Tıklayınca sıradakine
 // geçer: görüntü önce hücreye geri çekilir, sonra yeni yere dalar. Boyutlar ve hızlar temsilîdir; işleyiş sırası gerçektir.
 (function () {

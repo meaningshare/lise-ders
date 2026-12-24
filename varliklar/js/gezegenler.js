@@ -1,4 +1,4 @@
-// 2. sayfa: Güneş ve sekiz gezegen, gerçek boyut oranlarıyla yan yana.
+// 4. sayfa: Güneş ve sekiz gezegen, gerçek boyut oranlarıyla yan yana.
 // Her görünümde bütün cisimler AYNI ölçekle çizilir (OLCEK: 1 000 km kaç birim). Aradaki boşluklar gerçek uzaklık değildir.
 // Görünümler: 0 hepsi · 1 büyük gezegenler · 2 Merkür, Venüs, Dünya, Mars. Tıklayınca sıradakine geçer.
 // Çaplar: NASA gezegen bilgi sayfaları (ekvator çapı). Kendi ekseninde dönüş hızları temsilîdir; sırası ve yönü gerçektir.
