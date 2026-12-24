@@ -97,7 +97,7 @@ body { font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; color: v
 /* telefon: sunum hep yatay durur. Başlık üstteki şeritte sürekli görünür (--bas), görsel kalan yeri doldurur,
    düğmeler iki yandaki boş şeritlere geçer.
    --gen, --yuk: yatay duran sayfanın genişliği, yüksekliği. Telefon dikken sayfa çeyrek tur döndürülür (aşağıda).
-   Tam ekran istenmez (nedeni deste.js'te); adres çubuğu durur. */
+   Tam ekran istenmez (nedeni deste.js'te). */
 @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse), (orientation: portrait) and (max-width: 500px) and (pointer: coarse) {
   :root { --gen: 100vw; --yuk: 100vh; --bas: 38px; --serit: max(44px, env(safe-area-inset-left), env(safe-area-inset-right)); --alt: max(8px, env(safe-area-inset-bottom));
     --en: min(var(--gen) - 2 * var(--serit), (var(--yuk) - var(--bas)) * 904 / 496); --yan: calc((var(--gen) - var(--en)) / 2 - 43px); }
@@ -129,11 +129,13 @@ body { font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; color: v
 @supports (height: 100dvh) {
   @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { :root { --yuk: 100dvh; } }
 }
-/* telefon yan: adres çubuğu yeri daraltır; parmakla yukarı kaydırınca tarayıcı onu gizler, sayfa büyür */
-@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+/* adres çubuğu: sayfa parmakla kaydırılabilir olunca tarayıcı onu ilk kaydırmada gizler; sunum yerinden oynamaz (body sabit) */
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse), (orientation: portrait) and (max-width: 500px) and (pointer: coarse) {
   html { min-height: calc(100vh + 120px); overflow-y: auto; scrollbar-width: none; }
   body { touch-action: pan-y pinch-zoom; overscroll-behavior: auto; }
 }
+/* dik telefonda sayfa çevirme hareketi de dikeydir: çubuk gizlenince sayfa kaymasın ki geri gelmesin (deste.js) */
+@media (orientation: portrait) and (max-width: 500px) and (pointer: coarse) { .cubuk-gizli body { touch-action: pinch-zoom; } }
 /* telefon dik: sayfa saat yönünde çeyrek tur döner; üst kenarı ekranın sağına gelir */
 @media (orientation: portrait) and (max-width: 500px) and (pointer: coarse) {
   :root { --gen: 100vh; --yuk: 100vw; --serit: max(44px, env(safe-area-inset-top), env(safe-area-inset-bottom)); --alt: max(8px, env(safe-area-inset-left)); }

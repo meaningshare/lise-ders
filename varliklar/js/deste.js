@@ -29,12 +29,15 @@
   window.addEventListener('hashchange', function () { var k = bul(location.hash); if (k >= 0) git(k, true); });
   var x0 = null;                                                      // telefonda parmakla kaydırma
   function yer(p) { return Sahne.donuk() ? p.clientY : p.clientX; }   // sayfa çeyrek tur dönükse soldan sağa = yukarıdan aşağı
-  deste.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? yer(e.touches[0]) : null; }, { passive: true });
-  deste.addEventListener('touchend', function (e) {
+  var x1 = 0;
+  deste.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? yer(e.touches[0]) : null; x1 = x0; }, { passive: true });
+  deste.addEventListener('touchmove', function (e) { if (e.touches.length > 1) x0 = null; else x1 = yer(e.touches[0]); }, { passive: true });
+  function birak() {                                                  // tarayıcı kaydırmayı üstlenirse touchend yerine touchcancel gelir
     if (x0 === null) return;
-    var dx = yer(e.changedTouches[0]) - x0; x0 = null;
+    var dx = x1 - x0; x0 = null;
     if (Math.abs(dx) > 50) adim(dx < 0 ? 1 : -1);
-  });
+  }
+  deste.addEventListener('touchend', birak); deste.addEventListener('touchcancel', birak);
 
   // yıldız: isim ve âyet şeridini açar, kapatır
   deste.addEventListener('click', function (e) {
@@ -50,7 +53,17 @@
 })();
 
 // Telefonda sunum hep yatay durur; bunu deste.css yapar. Tam ekran (requestFullscreen) bilerek kullanılmaz: tarayıcı her
-// girişte "tam ekrandan çıkmak için…" uyarısı gösterir ve sayfa bunu kapatamaz.
+// girişte "tam ekrandan çıkmak için…" uyarısı gösterir ve sayfa bunu kapatamaz. Adres çubuğu iki yolla gizlenir:
+//   1. ilk parmak kaydırmada tarayıcı kendisi gizler (deste.css); burada yalnız gizlenip gizlenmediği izlenir
+//   2. ana ekrana eklenen simgeden açılınca hiç görünmez (uygulama.webmanifest)
+(function () {
+  var olc = document.createElement('div'), kok = document.documentElement;
+  olc.style.cssText = 'position:absolute;top:0;width:0;height:100lvh;visibility:hidden';                    // çubuk gizliyken pencerenin yüksekliği
+  kok.appendChild(olc);
+  function bak() { kok.classList.toggle('cubuk-gizli', olc.offsetHeight > 0 && window.innerHeight >= olc.offsetHeight - 2); }
+  addEventListener('resize', bak); bak();
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); });        // tarayıcı "ana ekrana ekle" şeridini kendiliğinden çıkarmasın
+})();
 
 // Sahne(id, ciz): canvas'ı 904 × 496 birimlik alana ölçekler ve yalnız görünürken çizer.
 // ciz(ctx, t, dt): t sayfa açıldığından beri geçen süre (s); sayfaya her dönüşte 0'dan başlar.
