@@ -52,10 +52,30 @@
   git(k0 < 0 ? 0 : k0, k0 < 0);
 })();
 
-// Telefonda sunum hep yatay durur; bunu deste.css yapar. Tam ekran (requestFullscreen) bilerek kullanılmaz: tarayıcı her
-// girişte "tam ekrandan çıkmak için…" uyarısı gösterir ve sayfa bunu kapatamaz. Adres çubuğu iki yolla gizlenir:
-//   1. ilk parmak kaydırmada tarayıcı kendisi gizler (deste.css); burada yalnız gizlenip gizlenmediği izlenir
-//   2. ana ekrana eklenen simgeden açılınca hiç görünmez (uygulama.webmanifest)
+// Telefonda sunum hep yatay durur; bunu deste.css yapar. Tam ekran kendiliğinden açılmaz: tarayıcı her girişte "tam ekrandan
+// çıkmak için…" uyarısı gösterir ve sayfa bunu kapatamaz. Onun yerine:
+//   1. tam ekran düğmesi: ekranı doldurur ve sayfayı yatay konuma sabitler; telefon döndürülünce sayfa dönmez. Tarayıcılar yön
+//      kilidine yalnız tam ekranda izin verir; çıkınca kilidi kendileri kaldırır. iPhone'da bu özellik yok, düğme görünmez.
+//   2. ilk parmak kaydırmada tarayıcı adres çubuğunu kendisi gizleyebilir (deste.css); burada yalnız gizlenip gizlenmediği izlenir
+//   3. ana ekrana eklenen simgeden açılınca çubuk hiç görünmez, yön sabittir (uygulama.webmanifest)
+(function () {
+  var kok = document.documentElement, yon = window.screen && screen.orientation, d = document.querySelector('.tam-ekran');
+  if (!kok.requestFullscreen || matchMedia('(display-mode: fullscreen)').matches) return;
+  d.hidden = false;
+  function sabitle() {                                                // o an yan tutuluyorsa o yönde, değilse sayfanın durduğu yönde
+    if (!yon || !yon.lock) return;
+    try { yon.lock(/^landscape/.test(yon.type) ? yon.type : 'landscape-primary').catch(function () {}); } catch (h) {}
+  }
+  d.addEventListener('click', function () {
+    if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+    else kok.requestFullscreen({ navigationUI: 'hide' }).then(sabitle, function () {});
+  });
+  document.addEventListener('fullscreenchange', function () {
+    var a = !!document.fullscreenElement;
+    if (!a && yon && yon.unlock) try { yon.unlock(); } catch (h) {}
+    d.setAttribute('aria-pressed', String(a)); d.setAttribute('aria-label', a ? 'Tam ekrandan çık' : 'Tam ekran yap ve sayfayı sabitle');
+  });
+})();
 (function () {
   var olc = document.createElement('div'), kok = document.documentElement;
   olc.style.cssText = 'position:absolute;top:0;width:0;height:100lvh;visibility:hidden';                    // çubuk gizliyken pencerenin yüksekliği
